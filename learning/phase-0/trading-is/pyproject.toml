@@ -1,0 +1,8 @@
+[project]
+name = "trading-is"
+version = "0.1.0"
+description = "Institutional Trading Intelligence System"
+requires-python = ">=3.13"
+dependencies = [
+    "requests>=2.34.2",
+]

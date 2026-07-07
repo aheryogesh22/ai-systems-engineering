@@ -1,0 +1,44 @@
+1. Why do we use Ollama instead of loading a GGUF model directly in every application?
+Answer : Ollama is more like a driver where application talks to driver and GGUF is the actual firmaware, if we directly load GGUF it will be like driver without interface, basically what I understand, Ollama is an interface between user and a firmaware. 
+2. What is the role of llama.cpp in the stack?
+Answer: it is  like scheduler which intelligently manages CPU/GPU/Tokenization.
+3. Which component in the stack is most similar to the MCAL/driver layer in embedded systems, and why? 
+Answer: Ollama
+4. Looking at the full architecture, which component do you think will require the most software engineering effort: the UI, the model, the agent workflow, the database, or something else? Explain your reasoning. 
+Answer: I think the agent workflow will require more efforts
+
+
+
+Question 1
+
+Why doesn't uv copy the entire Python installation into every virtual environment?
+Answer: becuase if it copy the entire environment it will consume heavy resources, instead if it remembers the entry point, it can go directly to the root, so perfromance wise it no need to add overhead
+
+Question 2
+
+If you install fastapi inside hello-ai, why won't another project automatically see it?
+Answer: we have created the virtual environment for each project and made include-system-site-packages = false, so every time it will restrict its visibility to outside the project.
+
+Question 3
+
+Why is include-system-site-packages = false a good default for professional software development?
+Answer: because it helps in isolating the project environment for multiple projects by maintaining the separate tool versions
+
+Question 4 (Systems Thinking)
+Answer: virtual environment will isolate the project environment for each project which will help us maintaining the different versions required for different projects
+
+why there are two executables?
+Answer: what I think is one exe is project specific and other might be global one ? 
+
+
+Why does Python compile to bytecode instead of directly to machine code?
+python uses interpreter for compilation so it reads the code line by line and converts to bytecode unlike C, which converts the entire source code to machine code.
+
+If CPython itself is written in C, why don't AI engineers write their entire applications in C?
+C is the programmers language for sure, but C brings very vast domain with it and portability issues as well, python is easy to understand, there are so many python libraries which give flexibility and python uses interpreter so there is a advantage, each line can be debugged while still in development.
+
+Which part of the execution pipeline do you think contributes the most runtime overhead compared to a compiled C program?
+Interpreter
+
+Looking at the architecture, where do you think libraries like NumPy, PyTorch, and llama.cpp fit?
+they fit like services layer, for e.g. PyTorch can be useful in sticking a glue with the help of C++ and code will also be faster compared to entire code written in only python
